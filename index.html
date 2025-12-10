@@ -1,0 +1,1106 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Classic Consultants | Architects, Valuers, Construction & Interiors</title>
+    <meta name="description" content="Build your dream home with Classic Consultants – end-to-end architectural design, construction, valuation and interior solutions in Bengaluru.">
+    <meta name="keywords" content="Classic Consultants, architects in Bangalore, construction company, home valuer, interior designers, Rajajinagar Bengaluru">
+    
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600&family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+    
+    <!-- Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <style>
+        :root {
+            /* Colors */
+            --primary: #7C2C1E;
+            --primary-dark: #4C1810;
+            --gold: #D9A441;
+            --background: #FFF8F0;
+            --surface: rgba(255, 255, 255, 0.9);
+            --text-primary: #1B1B1B;
+            --text-secondary: #6F6F6F;
+            --border-soft: #F1DED0;
+            
+            /* Fonts */
+            --heading-font: 'Playfair Display', serif;
+            --body-font: 'Poppins', sans-serif;
+            
+            /* Layout */
+            --max-width: 1280px;
+            --section-spacing: 90px;
+            --radius: 20px;
+            --shadow: 0 14px 40px rgba(0,0,0,0.15);
+            
+            /* Animations */
+            --transition: all 0.3s ease;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        html {
+            scroll-behavior: smooth;
+        }
+        
+        body {
+            font-family: var(--body-font);
+            color: var(--text-primary);
+            background-color: var(--background);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+        
+        h1, h2, h3, h4, h5, h6 {
+            font-family: var(--heading-font);
+            font-weight: 600;
+            line-height: 1.2;
+            margin-bottom: 1rem;
+        }
+        
+        .container {
+            width: 100%;
+            max-width: var(--max-width);
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+        
+        section {
+            padding: var(--section-spacing) 0;
+        }
+        
+        /* Button Styles */
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            padding: 14px 32px;
+            border-radius: 50px;
+            font-family: var(--body-font);
+            font-weight: 600;
+            font-size: 16px;
+            text-decoration: none;
+            transition: var(--transition);
+            cursor: pointer;
+            border: none;
+            gap: 10px;
+        }
+        
+        .btn-primary {
+            background: linear-gradient(135deg, #D9A441, #F5D486);
+            color: var(--primary-dark);
+            box-shadow: 0 4px 15px rgba(217, 164, 65, 0.3);
+        }
+        
+        .btn-primary:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 25px rgba(217, 164, 65, 0.5);
+        }
+        
+        .btn-secondary {
+            background: transparent;
+            color: var(--gold);
+            border: 2px solid var(--gold);
+        }
+        
+        .btn-secondary:hover {
+            background-color: rgba(217, 164, 65, 0.1);
+            transform: translateY(-3px);
+        }
+        
+        .btn-whatsapp {
+            background-color: #25D366;
+            color: white;
+        }
+        
+        /* Navbar */
+        .navbar {
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            padding: 20px 0;
+            transition: var(--transition);
+        }
+        
+        .navbar.scrolled {
+            background-color: rgba(124, 44, 30, 0.95);
+            backdrop-filter: blur(10px);
+            padding: 15px 0;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+        }
+        
+        .navbar .container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .logo {
+            display: flex;
+            flex-direction: column;
+        }
+        
+        .logo h1 {
+            font-size: 28px;
+            color: white;
+            margin-bottom: 0;
+        }
+        
+        .logo span {
+            font-family: var(--body-font);
+            font-size: 14px;
+            color: var(--gold);
+            letter-spacing: 1px;
+        }
+        
+        .nav-links {
+            display: flex;
+            gap: 30px;
+            align-items: center;
+        }
+        
+        .nav-links a {
+            color: white;
+            text-decoration: none;
+            font-weight: 500;
+            transition: var(--transition);
+        }
+        
+        .nav-links a:hover {
+            color: var(--gold);
+        }
+        
+        .mobile-menu-btn {
+            display: none;
+            background: none;
+            border: none;
+            color: white;
+            font-size: 24px;
+            cursor: pointer;
+        }
+        
+        /* Hero Section */
+        .hero {
+            position: relative;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            color: white;
+            margin-top: -80px;
+            padding-top: 80px;
+        }
+        
+        .hero-bg {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-image: linear-gradient(rgba(0,0,0,0.55), rgba(0,0,0,0.55)), url('https://images.unsplash.com/photo-1613490493576-7fde63acd811?ixlib=rb-4.0.3&auto=format&fit=crop&w=2070&q=80');
+            background-size: cover;
+            background-position: center;
+            z-index: -1;
+        }
+        
+        .hero-content {
+            max-width: 800px;
+        }
+        
+        .hero h1 {
+            font-size: 3.5rem;
+            margin-bottom: 1.5rem;
+            color: white;
+        }
+        
+        .hero-subtitle {
+            font-size: 1.25rem;
+            margin-bottom: 2.5rem;
+            max-width: 700px;
+            opacity: 0.9;
+        }
+        
+        .hero-buttons {
+            display: flex;
+            gap: 20px;
+            flex-wrap: wrap;
+        }
+        
+        .trust-badge {
+            margin-top: 3rem;
+            padding: 15px 25px;
+            background-color: rgba(255, 255, 255, 0.1);
+            border-radius: var(--radius);
+            display: inline-block;
+            border-left: 4px solid var(--gold);
+        }
+        
+        /* About Section */
+        .about-section {
+            display: flex;
+            align-items: center;
+            gap: 60px;
+        }
+        
+        .about-content {
+            flex: 1;
+        }
+        
+        .about-image {
+            flex: 1;
+            border-radius: var(--radius);
+            overflow: hidden;
+            box-shadow: var(--shadow);
+        }
+        
+        .about-image img {
+            width: 100%;
+            height: auto;
+            display: block;
+        }
+        
+        .section-heading {
+            font-size: 2.5rem;
+            margin-bottom: 1.5rem;
+            color: var(--primary-dark);
+            position: relative;
+        }
+        
+        .section-heading:after {
+            content: '';
+            position: absolute;
+            bottom: -10px;
+            left: 0;
+            width: 80px;
+            height: 4px;
+            background-color: var(--gold);
+        }
+        
+        .about-text {
+            margin-bottom: 2rem;
+            font-size: 1.1rem;
+            color: var(--text-secondary);
+        }
+        
+        .bullets {
+            list-style: none;
+        }
+        
+        .bullets li {
+            margin-bottom: 1rem;
+            padding-left: 30px;
+            position: relative;
+        }
+        
+        .bullets li:before {
+            content: '✓';
+            position: absolute;
+            left: 0;
+            color: var(--gold);
+            font-weight: bold;
+            font-size: 1.2rem;
+        }
+        
+        /* Services Section */
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 30px;
+            margin-top: 50px;
+        }
+        
+        .service-card {
+            background-color: var(--surface);
+            border-radius: var(--radius);
+            padding: 40px 30px;
+            box-shadow: 0 8px 30px rgba(0,0,0,0.08);
+            transition: var(--transition);
+            text-align: center;
+            backdrop-filter: blur(10px);
+            border: 1px solid var(--border-soft);
+        }
+        
+        .service-card:hover {
+            transform: translateY(-10px);
+            box-shadow: var(--shadow);
+        }
+        
+        .service-icon {
+            font-size: 3rem;
+            color: var(--gold);
+            margin-bottom: 1.5rem;
+        }
+        
+        .service-card h3 {
+            font-size: 1.5rem;
+            margin-bottom: 1rem;
+            color: var(--primary-dark);
+        }
+        
+        /* Process Section */
+        .timeline {
+            position: relative;
+            max-width: 800px;
+            margin: 50px auto 0;
+        }
+        
+        .timeline:before {
+            content: '';
+            position: absolute;
+            left: 30px;
+            top: 0;
+            bottom: 0;
+            width: 4px;
+            background-color: var(--gold);
+        }
+        
+        .timeline-step {
+            position: relative;
+            padding-left: 80px;
+            margin-bottom: 50px;
+        }
+        
+        .step-number {
+            position: absolute;
+            left: 0;
+            top: 0;
+            width: 64px;
+            height: 64px;
+            background-color: var(--primary);
+            color: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            font-weight: bold;
+            z-index: 1;
+        }
+        
+        .step-content {
+            background-color: var(--surface);
+            border-radius: var(--radius);
+            padding: 30px;
+            box-shadow: 0 8px 25px rgba(0,0,0,0.08);
+            backdrop-filter: blur(10px);
+            border: 1px solid var(--border-soft);
+        }
+        
+        .step-content h3 {
+            color: var(--primary-dark);
+            margin-bottom: 10px;
+        }
+        
+        /* Image Strip */
+        .image-strip {
+            display: flex;
+            gap: 20px;
+            margin-top: 50px;
+        }
+        
+        .strip-image {
+            flex: 1;
+            border-radius: var(--radius);
+            overflow: hidden;
+            box-shadow: var(--shadow);
+        }
+        
+        .strip-image img {
+            width: 100%;
+            height: 300px;
+            object-fit: cover;
+            transition: var(--transition);
+        }
+        
+        .strip-image:hover img {
+            transform: scale(1.05);
+        }
+        
+        /* Quote Banner */
+        .quote-banner {
+            background-color: var(--primary-dark);
+            color: white;
+            border-radius: var(--radius);
+            padding: 60px;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .quote-banner:before {
+            content: '"';
+            position: absolute;
+            top: -30px;
+            left: 30px;
+            font-size: 10rem;
+            font-family: var(--heading-font);
+            color: rgba(255, 255, 255, 0.1);
+        }
+        
+        .quote {
+            font-size: 2rem;
+            font-style: italic;
+            margin-bottom: 1.5rem;
+            max-width: 800px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+        
+        .author {
+            font-size: 1.2rem;
+            margin-bottom: 2.5rem;
+            opacity: 0.9;
+        }
+        
+        /* WhatsApp Cards */
+        .whatsapp-cards {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+            margin-top: 50px;
+        }
+        
+        .whatsapp-card {
+            background-color: var(--surface);
+            border-radius: var(--radius);
+            padding: 40px 30px;
+            box-shadow: 0 8px 30px rgba(0,0,0,0.08);
+            text-align: center;
+            backdrop-filter: blur(10px);
+            border: 1px solid var(--border-soft);
+        }
+        
+        .whatsapp-card h3 {
+            color: var(--primary-dark);
+            margin-bottom: 1rem;
+        }
+        
+        .whatsapp-card p {
+            margin-bottom: 2rem;
+            color: var(--text-secondary);
+        }
+        
+        /* FAQ Section */
+        .faq-container {
+            max-width: 800px;
+            margin: 50px auto 0;
+        }
+        
+        .faq-item {
+            margin-bottom: 20px;
+            border-radius: var(--radius);
+            overflow: hidden;
+            background-color: var(--surface);
+            box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+            backdrop-filter: blur(10px);
+            border: 1px solid var(--border-soft);
+        }
+        
+        .faq-question {
+            padding: 20px 30px;
+            font-weight: 600;
+            font-size: 1.1rem;
+            color: var(--primary-dark);
+            cursor: pointer;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .faq-answer {
+            padding: 0 30px;
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.3s ease;
+            color: var(--text-secondary);
+        }
+        
+        .faq-answer.open {
+            padding: 0 30px 20px;
+            max-height: 500px;
+        }
+        
+        .faq-toggle {
+            color: var(--gold);
+            transition: transform 0.3s ease;
+        }
+        
+        .faq-toggle.open {
+            transform: rotate(45deg);
+        }
+        
+        /* Footer */
+        .footer {
+            background-color: var(--primary-dark);
+            color: white;
+            padding: 60px 0 30px;
+        }
+        
+        .footer-columns {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 40px;
+            margin-bottom: 50px;
+        }
+        
+        .footer-column h3 {
+            color: var(--gold);
+            margin-bottom: 1.5rem;
+            font-size: 1.5rem;
+        }
+        
+        .footer-column p, .footer-column li {
+            opacity: 0.9;
+            margin-bottom: 10px;
+        }
+        
+        .footer-column ul {
+            list-style: none;
+        }
+        
+        .footer-bottom {
+            text-align: center;
+            padding-top: 30px;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            opacity: 0.8;
+            font-size: 0.9rem;
+        }
+        
+        /* Floating WhatsApp */
+        .floating-whatsapp {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            width: 70px;
+            height: 70px;
+            background-color: #25D366;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 2rem;
+            box-shadow: 0 6px 20px rgba(37, 211, 102, 0.5);
+            z-index: 1000;
+            transition: var(--transition);
+            animation: pulse 2s infinite;
+        }
+        
+        .floating-whatsapp:hover {
+            transform: scale(1.1);
+        }
+        
+        @keyframes pulse {
+            0% { box-shadow: 0 0 0 0 rgba(37, 211, 102, 0.7); }
+            70% { box-shadow: 0 0 0 15px rgba(37, 211, 102, 0); }
+            100% { box-shadow: 0 0 0 0 rgba(37, 211, 102, 0); }
+        }
+        
+        /* Animations */
+        .fade-up {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: opacity 0.6s ease, transform 0.6s ease;
+        }
+        
+        .fade-up.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        
+        .fade-right {
+            opacity: 0;
+            transform: translateX(-30px);
+            transition: opacity 0.6s ease, transform 0.6s ease;
+        }
+        
+        .fade-right.visible {
+            opacity: 1;
+            transform: translateX(0);
+        }
+        
+        .zoom-in {
+            opacity: 0;
+            transform: scale(0.9);
+            transition: opacity 0.6s ease, transform 0.6s ease;
+        }
+        
+        .zoom-in.visible {
+            opacity: 1;
+            transform: scale(1);
+        }
+        
+        /* Responsive */
+        @media (max-width: 992px) {
+            .about-section {
+                flex-direction: column;
+            }
+            
+            .hero h1 {
+                font-size: 2.8rem;
+            }
+            
+            .image-strip {
+                flex-direction: column;
+            }
+        }
+        
+        @media (max-width: 768px) {
+            .section-heading {
+                font-size: 2rem;
+            }
+            
+            .hero h1 {
+                font-size: 2.2rem;
+            }
+            
+            .hero-buttons {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+            
+            .nav-links {
+                display: none;
+                position: absolute;
+                top: 100%;
+                left: 0;
+                width: 100%;
+                background-color: var(--primary-dark);
+                flex-direction: column;
+                padding: 20px;
+                gap: 15px;
+            }
+            
+            .nav-links.active {
+                display: flex;
+            }
+            
+            .mobile-menu-btn {
+                display: block;
+            }
+            
+            .quote-banner {
+                padding: 40px 20px;
+            }
+            
+            .quote {
+                font-size: 1.5rem;
+            }
+            
+            .floating-whatsapp {
+                width: 60px;
+                height: 60px;
+                font-size: 1.7rem;
+                bottom: 20px;
+                right: 20px;
+            }
+        }
+        
+        @media (max-width: 576px) {
+            section {
+                padding: 60px 0;
+            }
+            
+            .timeline:before {
+                left: 20px;
+            }
+            
+            .timeline-step {
+                padding-left: 60px;
+            }
+            
+            .step-number {
+                width: 44px;
+                height: 44px;
+                font-size: 1.2rem;
+            }
+            
+            .step-content {
+                padding: 20px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="container">
+            <div class="logo">
+                <h1>Classic Consultants</h1>
+                <span>Build Your Dream Home With a Classic Touch</span>
+            </div>
+            <button class="mobile-menu-btn" id="mobileMenuBtn">
+                <i class="fas fa-bars"></i>
+            </button>
+            <div class="nav-links" id="navLinks">
+                <a href="#home">Home</a>
+                <a href="#about">Why Us</a>
+                <a href="#services">Services</a>
+                <a href="#process">Process</a>
+                <a href="#contact">Contact</a>
+                <a href="https://wa.me/917975626039" class="btn btn-primary">
+                    <i class="fab fa-whatsapp"></i> Chat on WhatsApp
+                </a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero" id="home">
+        <div class="hero-bg"></div>
+        <div class="container">
+            <div class="hero-content fade-up">
+                <h1>Architects • Valuers • Construction • Interiors</h1>
+                <p class="hero-subtitle">From concept to completion, Classic Consultants plans, designs and builds homes with clarity, craft and commitment.</p>
+                <div class="hero-buttons">
+                    <a href="https://wa.me/917975626039" class="btn btn-primary">
+                        <i class="fab fa-whatsapp"></i> Chat on WhatsApp
+                    </a>
+                    <a href="#services" class="btn btn-secondary">View Services</a>
+                </div>
+                <div class="trust-badge">
+                    Serving Bengaluru families with classic designs and honest guidance.
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about" class="container">
+        <div class="about-section">
+            <div class="about-content fade-right">
+                <h2 class="section-heading">Why Classic Consultants?</h2>
+                <p class="about-text">Classic Consultants brings architecture, valuation, construction and interior design under one trusted roof. From planning approvals and vastu-friendly layouts to site execution and interior styling, every detail is handled with professional care so that your family enjoys a stress-free home building journey.</p>
+                <ul class="bullets">
+                    <li>End-to-end home building support</li>
+                    <li>Valuation & documentation guidance</li>
+                    <li>Transparent cost & material suggestions</li>
+                    <li>Classic aesthetic blended with modern comfort</li>
+                </ul>
+            </div>
+            <div class="about-image fade-up">
+                <img src="https://images.unsplash.com/photo-1560066984-138dadb4c035?ixlib=rb-4.0.3&auto=format&fit=crop&w=1000&q=80" alt="Architect team reviewing plans">
+            </div>
+        </div>
+    </section>
+
+    <!-- Services Section -->
+    <section id="services" style="background-color: rgba(124, 44, 30, 0.03);">
+        <div class="container">
+            <h2 class="section-heading text-center">Our Core Services</h2>
+            <p class="text-center" style="max-width: 700px; margin: 0 auto 30px; color: var(--text-secondary);">Comprehensive solutions for your dream home under one roof</p>
+            
+            <div class="services-grid">
+                <div class="service-card zoom-in">
+                    <div class="service-icon">
+                        <i class="fas fa-drafting-compass"></i>
+                    </div>
+                    <h3>Architectural Design</h3>
+                    <p>Vastu-friendly plans, 2D drawings and 3D visualisation for homes and commercial buildings.</p>
+                </div>
+                
+                <div class="service-card zoom-in">
+                    <div class="service-icon">
+                        <i class="fas fa-balance-scale"></i>
+                    </div>
+                    <h3>Valuation & Consulting</h3>
+                    <p>Property valuation, documentation support and honest advice before you invest or build.</p>
+                </div>
+                
+                <div class="service-card zoom-in">
+                    <div class="service-icon">
+                        <i class="fas fa-hard-hat"></i>
+                    </div>
+                    <h3>Turnkey Construction</h3>
+                    <p>From foundation to finishing, we execute civil works with quality materials and supervision.</p>
+                </div>
+                
+                <div class="service-card zoom-in">
+                    <div class="service-icon">
+                        <i class="fas fa-couch"></i>
+                    </div>
+                    <h3>Interior Design</h3>
+                    <p>Classic yet contemporary interiors with custom kitchens, wardrobes and living spaces.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Process Section -->
+    <section id="process" class="container">
+        <h2 class="section-heading text-center">Simple & Clear Process</h2>
+        <p class="text-center" style="max-width: 700px; margin: 0 auto 30px; color: var(--text-secondary);">Our streamlined approach ensures a smooth home building journey</p>
+        
+        <div class="timeline">
+            <div class="timeline-step fade-right">
+                <div class="step-number">1</div>
+                <div class="step-content">
+                    <h3>WhatsApp Consultation</h3>
+                    <p>You message us on WhatsApp with your requirements, plot size and location. We respond with initial guidance.</p>
+                    <a href="https://wa.me/917975626039" class="btn btn-primary" style="margin-top: 15px;">
+                        <i class="fab fa-whatsapp"></i> Start on WhatsApp
+                    </a>
+                </div>
+            </div>
+            
+            <div class="timeline-step fade-right">
+                <div class="step-number">2</div>
+                <div class="step-content">
+                    <h3>Site Visit & Concept</h3>
+                    <p>We visit the site, understand your dream, budget and suggest suitable plan concepts.</p>
+                </div>
+            </div>
+            
+            <div class="timeline-step fade-right">
+                <div class="step-number">3</div>
+                <div class="step-content">
+                    <h3>Design & Approvals</h3>
+                    <p>We prepare architectural drawings, get them approved and plan material & budget clearly.</p>
+                </div>
+            </div>
+            
+            <div class="timeline-step fade-right">
+                <div class="step-number">4</div>
+                <div class="step-content">
+                    <h3>Construction & Handover</h3>
+                    <p>Our team executes the work with regular updates until your home is complete and ready.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Highlights Section -->
+    <section id="highlights" style="background-color: rgba(124, 44, 30, 0.03);">
+        <div class="container">
+            <h2 class="section-heading text-center">Projects & Happy Families</h2>
+            <p class="text-center" style="max-width: 700px; margin: 0 auto 30px; color: var(--text-secondary);">From compact homes to independent houses, Classic Consultants has helped many families move into spaces that reflect their values and lifestyle.</p>
+            
+            <div class="image-strip">
+                <div class="strip-image zoom-in">
+                    <img src="https://images.unsplash.com/photo-1568605114967-8130f3a36994?ixlib=rb-4.0.3&auto=format&fit=crop&w=1000&q=80" alt="Family outside new home">
+                </div>
+                <div class="strip-image zoom-in">
+                    <img src="https://images.unsplash.com/photo-1580587771525-78b9dba3b914?ixlib=rb-4.0.3&auto=format&fit=crop&w=1000&q=80" alt="Evening front elevation">
+                </div>
+                <div class="strip-image zoom-in">
+                    <img src="https://images.unsplash.com/photo-1615529182904-14819c35db37?ixlib=rb-4.0.3&auto=format&fit=crop&w=1000&q=80" alt="Interior living space">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Quote Banner -->
+    <section class="container">
+        <div class="quote-banner fade-up">
+            <p class="quote">"Build your dream home and give a classic look with Classic Consultants."</p>
+            <p class="author">Client Messaging Line</p>
+            <a href="https://wa.me/917975626039" class="btn btn-primary">
+                <i class="fab fa-whatsapp"></i> Share Your Requirement on WhatsApp
+            </a>
+        </div>
+    </section>
+
+    <!-- Enquiry Section -->
+    <section id="enquiry">
+        <div class="container">
+            <h2 class="section-heading text-center">Have a Question or Need a Quote?</h2>
+            <p class="text-center" style="max-width: 700px; margin: 0 auto 30px; color: var(--text-secondary);">No long forms. Just message us on WhatsApp and we'll guide you step by step.</p>
+            
+            <div class="whatsapp-cards">
+                <div class="whatsapp-card fade-up">
+                    <h3>New Home / Construction</h3>
+                    <p>Send your plot size, location and budget. We'll reply with design & cost guidance.</p>
+                    <a href="https://wa.me/917975626039" class="btn btn-primary">
+                        <i class="fab fa-whatsapp"></i> WhatsApp for Construction
+                    </a>
+                </div>
+                
+                <div class="whatsapp-card fade-up">
+                    <h3>Valuation / Interiors / Other</h3>
+                    <p>Property valuation, renovation or interior questions? Message our team directly.</p>
+                    <a href="https://wa.me/918618831721" class="btn btn-primary">
+                        <i class="fab fa-whatsapp"></i> WhatsApp for Valuation & Interiors
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FAQ Section -->
+    <section id="faq" style="background-color: rgba(124, 44, 30, 0.03);">
+        <div class="container">
+            <h2 class="section-heading text-center">Frequently Asked Questions</h2>
+            
+            <div class="faq-container">
+                <div class="faq-item fade-up">
+                    <div class="faq-question">
+                        Do you only work in Bengaluru?
+                        <span class="faq-toggle">+</span>
+                    </div>
+                    <div class="faq-answer">
+                        <p>Our core projects are around Bengaluru and nearby areas. For outstation projects, we can discuss feasibility over WhatsApp.</p>
+                    </div>
+                </div>
+                
+                <div class="faq-item fade-up">
+                    <div class="faq-question">
+                        How do I get an approximate construction cost?
+                        <span class="faq-toggle">+</span>
+                    </div>
+                    <div class="faq-answer">
+                        <p>Message us your plot details and requirements on WhatsApp and we will share an approximate cost range with inclusions and exclusions.</p>
+                    </div>
+                </div>
+                
+                <div class="faq-item fade-up">
+                    <div class="faq-question">
+                        Can you help if I already have a plan?
+                        <span class="faq-toggle">+</span>
+                    </div>
+                    <div class="faq-answer">
+                        <p>Yes. We can refine the design, check vastu, optimise spaces and execute construction based on your approved drawings.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer" id="contact">
+        <div class="container">
+            <div class="footer-columns">
+                <div class="footer-column">
+                    <h3>Classic Consultants</h3>
+                    <p>Architects • Valuers • Construction • Interior Design.<br>
+                    Helping Bengaluru build homes with a classic look and clear guidance.</p>
+                </div>
+                
+                <div class="footer-column">
+                    <h3>Contact</h3>
+                    <ul>
+                        <li>Rajajinagar, Bengaluru</li>
+                        <li>Call / WhatsApp: +91 79756 26039</li>
+                        <li>Call / WhatsApp: +91 86188 31721</li>
+                    </ul>
+                    <a href="https://wa.me/917975626039" class="btn btn-primary" style="margin-top: 20px;">
+                        <i class="fab fa-whatsapp"></i> Chat on WhatsApp
+                    </a>
+                </div>
+                
+                <div class="footer-column">
+                    <h3>Important</h3>
+                    <ul>
+                        <li>All enquiries, feedback and messages from this website are handled only via WhatsApp.</li>
+                        <li>No email forms are used on this demo site.</li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="footer-bottom">
+                <p>Demo website concept for Classic Consultants – created to showcase a modern 2026-style design with WhatsApp-only communication.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Floating WhatsApp Button -->
+    <a href="https://wa.me/917975626039" class="floating-whatsapp">
+        <i class="fab fa-whatsapp"></i>
+    </a>
+
+    <script>
+        // Mobile menu toggle
+        const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+        const navLinks = document.getElementById('navLinks');
+        
+        mobileMenuBtn.addEventListener('click', () => {
+            navLinks.classList.toggle('active');
+        });
+        
+        // Close mobile menu when clicking outside
+        document.addEventListener('click', (e) => {
+            if (!navLinks.contains(e.target) && !mobileMenuBtn.contains(e.target)) {
+                navLinks.classList.remove('active');
+            }
+        });
+        
+        // Navbar scroll effect
+        window.addEventListener('scroll', () => {
+            const navbar = document.querySelector('.navbar');
+            if (window.scrollY > 50) {
+                navbar.classList.add('scrolled');
+            } else {
+                navbar.classList.remove('scrolled');
+            }
+        });
+        
+        // FAQ toggle
+        document.querySelectorAll('.faq-question').forEach(question => {
+            question.addEventListener('click', () => {
+                const answer = question.nextElementSibling;
+                const toggle = question.querySelector('.faq-toggle');
+                
+                answer.classList.toggle('open');
+                toggle.classList.toggle('open');
+                
+                // Close other open FAQs
+                document.querySelectorAll('.faq-answer').forEach(otherAnswer => {
+                    if (otherAnswer !== answer && otherAnswer.classList.contains('open')) {
+                        otherAnswer.classList.remove('open');
+                        otherAnswer.previousElementSibling.querySelector('.faq-toggle').classList.remove('open');
+                    }
+                });
+            });
+        });
+        
+        // Scroll animations
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+        
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                }
+            });
+        }, observerOptions);
+        
+        // Observe elements with animation classes
+        document.querySelectorAll('.fade-up, .fade-right, .zoom-in').forEach(el => {
+            observer.observe(el);
+        });
+        
+        // Smooth scroll for anchor links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function(e) {
+                if (this.getAttribute('href') === '#') return;
+                
+                e.preventDefault();
+                const targetId = this.getAttribute('href');
+                const targetElement = document.querySelector(targetId);
+                
+                if (targetElement) {
+                    window.scrollTo({
+                        top: targetElement.offsetTop - 80,
+                        behavior: 'smooth'
+                    });
+                    
+                    // Close mobile menu if open
+                    navLinks.classList.remove('active');
+                }
+            });
+        });
+        
+        // Initialize navbar scroll state
+        window.dispatchEvent(new Event('scroll'));
+    </script>
+</body>
+</html>
